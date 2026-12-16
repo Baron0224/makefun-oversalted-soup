@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save the Oversalted Soup (v1).
+"""Save the Oversalted Soup (v2).
 
 Gate: program writes /output/entry.txt, UTF-8,
 1-780 chars; rescue plan at most 120 words,
@@ -46,17 +46,11 @@ WINNER (98 words, 531 chars): PLAN B. It attacks
 salt concentration directly and makes the result
 controllable instead of a guess, inside the
 20-minute window.
+v2 (round 1: 4034/5026, score 426481): v1 never said how big the pot was or how much salt actually leaves, so the fix read as a guess. v2 anchors a 4-litre pot, states the quarter-of-the-salt removal in step 1, and turns step 5 into two plain taste branches a stressed cook can follow without thinking (criteria 2, 3).
 """
 import os
 
-ENTRY = (
-    "1. Ladle out 1 litre (4 cups) broth into a jug; keep it. (1 minute)\n"
-    "2. Add 300g potato in 1cm dice and 500ml hot water; simmer 9 minutes.\n"
-    "3. Add 200g frozen peas; simmer 3 more minutes. Taste.\n"
-    "4. Stir in 1 tablespoon olive oil, 1 teaspoon lemon juice or vinegar, and black pepper. Taste again.\n"
-    "5. If bland, add reserved broth 100ml at a time; if still salty, ladle out 250ml and replace with hot water. Freeze leftover broth.\n"
-    "Why it works: replacing salty broth with unsalted vegetables and water lowers the salt in every spoonful."
-)
+ENTRY = "1. For a 4-litre pot, ladle out 1 litre of broth into a jug and keep it \u2014 a quarter of the salt leaves with it. (1 minute)\n2. Add 500ml hot water and 300g potato in 1cm dice; simmer 9 minutes.\n3. Add 200g frozen peas; simmer 3 minutes, then taste.\n4. Stir in 1 tablespoon olive oil, 1 teaspoon lemon juice, and black pepper; taste again.\n5. Too bland? Add reserved broth 100ml at a time. Still salty? Swap another 250ml for hot water. Freeze any leftover broth.\nWhy it works: unsalted water and vegetables replace salty broth, so every spoonful carries less salt."
 
 
 def main():
