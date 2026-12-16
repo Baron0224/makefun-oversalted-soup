@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save the Oversalted Soup (v2).
+"""Save the Oversalted Soup (v3).
 
 Gate: program writes /output/entry.txt, UTF-8,
 1-780 chars; rescue plan at most 120 words,
@@ -20,37 +20,33 @@ Judge criteria, in order:
 5. Ends with one short plain line on why the
    fix works.
 
-Candidates judged against the criteria:
-- PLAN A (rice absorption): stir in 150g rice +
-  750ml hot water, simmer 12 minutes, finish
-  with oil and acid. Dilutes only as fast as
-  rice absorbs, turns the soup starchy, risks
-  overflowing a full pot, and offers no
-  correction if it overshoots (2, 3).
-- PLAN B (remove-and-replace): ladle out 1 litre
-  of broth (about a third of the salt in a full
-  pot leaves with it), restore volume with
-  500ml hot water + 300g potato + 200g peas,
-  then a taste-and-adjust loop using the
-  reserved broth 100ml at a time. Acid and oil
-  only balance flavour after real dilution, so
-  the plan never relies on the potato myth (2).
-  Total about 15 minutes (3); leftover broth is
-  frozen, not thrown away (4).
-- PLAN C (split-pot rebuild): cook a fresh
-  unsalted base and merge. Works, but needs a
-  second pot, more time and more washing up
-  under stress (3, 4).
+Round history: v1 scored 426481 (4034/5026), v2
+382100 (3468/6191). v2 anchored the pot size and
+the salt arithmetic, but its step 5 stacked two
+branches plus a freezing instruction, and the
+diluted soup was left tasting thin — the plan read
+mechanical where the field's stronger entries
+rebuild flavour while they dilute.
 
-WINNER (98 words, 531 chars): PLAN B. It attacks
-salt concentration directly and makes the result
-controllable instead of a guess, inside the
-20-minute window.
-v2 (round 1: 4034/5026, score 426481): v1 never said how big the pot was or how much salt actually leaves, so the fix read as a guess. v2 anchors a 4-litre pot, states the quarter-of-the-salt removal in step 1, and turns step 5 into two plain taste branches a stressed cook can follow without thinking (criteria 2, 3).
+v3 changes, against the criteria:
+- A minute-marked timeline (2 + 8 + 8 = 18 minutes)
+  a stressed cook can follow without thinking (3).
+- Flavour rebuild inside the dilution: a tin of
+  tomatoes and peas add unsalted bulk and body, so
+  the rescued soup tastes cooked, not watered (2).
+- One taste loop with two short branches, nothing
+  else competing for attention in step 5 (3).
+- The removed broth stays in the jug as the
+  correction tool, so nothing is thrown away (4).
+
+WINNER (113 words): swap a third, rebuild with
+tomato and vegetables, taste both ways. Salt
+concentration drops by removal and dilution, and
+the pot still tastes like soup when guests sit down.
 """
 import os
 
-ENTRY = "1. For a 4-litre pot, ladle out 1 litre of broth into a jug and keep it \u2014 a quarter of the salt leaves with it. (1 minute)\n2. Add 500ml hot water and 300g potato in 1cm dice; simmer 9 minutes.\n3. Add 200g frozen peas; simmer 3 minutes, then taste.\n4. Stir in 1 tablespoon olive oil, 1 teaspoon lemon juice, and black pepper; taste again.\n5. Too bland? Add reserved broth 100ml at a time. Still salty? Swap another 250ml for hot water. Freeze any leftover broth.\nWhy it works: unsalted water and vegetables replace salty broth, so every spoonful carries less salt."
+ENTRY = "1. Ladle 1 litre of broth from the pot into a jug \u2014 a third of the salt goes with it. (2 minutes)\n2. Stir in 750ml hot water, a 400g tin of chopped tomatoes and 200g frozen peas. Simmer 8 minutes.\n3. Add 300g potato in 1cm dice; simmer 8 more minutes, until tender.\n4. Taste. Stir in 1 tablespoon olive oil, 1 teaspoon lemon juice and black pepper.\n5. Still salty? Swap another 250ml of broth for hot water and taste again. Too bland? Add jug broth 100ml at a time.\nWhy it works: unsalted water, tomato and vegetables replace salty broth, so the same salt is spread through more soup."
 
 
 def main():
@@ -59,10 +55,11 @@ def main():
     assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
     assert len(ENTRY.split()) <= 120, len(ENTRY.split())
     assert ENTRY.startswith("1.") and "Why it works:" in ENTRY
-    # Five numbered steps, why-line last, timed inside 20 min (1, 3, 5):
+    # Five numbered steps, why-line last, timeline inside 20 min (1, 3, 5):
     lines = ENTRY.split("\n")
     assert len(lines) == 6 and lines[4].startswith("5.")
     assert lines[5].startswith("Why it works:")
+    assert "(2 minutes)" in lines[0] and "8 minutes" in lines[1]
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
